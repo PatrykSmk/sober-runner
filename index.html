@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f2">
+  <title>SOBER RUNNER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Sober Runner">SOBER<span>®</span></a>
+      <div class="top-note">AN ENDLESS SKATE GAME</div>
+    </header>
+
+    <section class="game-shell" aria-label="Gra Sober Runner">
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow">SOBER COMPANY PRESENTS</p>
+          <h1>RUN IT. <span>DON'T EAT IT.</span></h1>
+        </div>
+        <div class="scoreboard">
+          <div><small>SCORE</small><strong id="score">00000</strong></div>
+          <div><small>BEST</small><strong id="best">00000</strong></div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="300" aria-label="Sober Runner. Naciśnij spację, aby skoczyć."></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-content" id="start-panel">
+            <p class="overlay-kicker">SOBER COMPANY PRESENTS</p>
+            <h2>PRESS SPACE</h2>
+            <p class="overlay-copy">SPACE / ↑ — JUMP &nbsp; · &nbsp; ↓ — DUCK</p>
+            <button id="start-button" type="button">START GAME</button>
+          </div>
+          <form class="gameover-panel" id="gameover-panel" hidden>
+            <p class="overlay-kicker">WIPEOUT!</p>
+            <h2>GAME OVER</h2>
+            <p class="final-score" id="final-score">YOUR SCORE: 00000</p>
+            <label class="nickname-label" for="nickname">YOUR NICKNAME</label>
+            <input id="nickname" name="nickname" type="text" maxlength="16"
+              autocomplete="nickname" autocapitalize="off" spellcheck="false"
+              placeholder="ENTER NICKNAME" required>
+            <button id="submit-score" class="submit-button" type="submit">SUBMIT SCORE</button>
+            <button id="restart-button" class="restart-button" type="button">RESTART</button>
+            <p class="submit-status" id="submit-status" aria-live="polite">
+              SCORE SUBMISSION COMING SOON
+            </p>
+          </form>
+        </div>
+      </div>
+      <div class="touch-pad" aria-label="Sterowanie dotykowe">
+        <button id="touch-jump" class="pad-button" type="button" aria-label="Skok">↑</button>
+        <button id="touch-duck" class="pad-button" type="button" aria-label="Kucanie lub szybki spadek">↓</button>
+      </div>
+      <div class="controls">
+        <span><kbd>SPACE</kbd> / <kbd>↑</kbd> JUMP</span>
+        <span><kbd>↓</kbd> DUCK</span>
+        <span><kbd>R</kbd> RESTART</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>BUILT TO SKATE — SOBER COMPANY</span>
+      <span>PROTOTYPE 003</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
