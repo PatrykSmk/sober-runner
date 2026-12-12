@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="SOBER RUNNER — an endless skate game by Sober Company.">
+  <title>SOBER RUNNER — Sober Company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-page">
+    <section class="game" aria-label="Sober Runner game">
+      <div class="game-meta">
+        <a class="wordmark" href="https://www.instagram.com/sober.company/" target="_blank" rel="noopener noreferrer">SOBER<span>®</span></a>
+        <div class="scoreboard" aria-label="Game scores">
+          <div><span>SCORE</span><strong id="score">00000</strong></div>
+          <i aria-hidden="true"></i>
+          <div><span>BEST</span><strong id="best">00000</strong></div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game" width="960" height="300" aria-label="Sober Runner. Space or up arrow to jump, down arrow to duck."></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-content" id="start-panel">
+            <p class="overlay-kicker">SOBER COMPANY PRESENTS</p>
+            <h1>READY?</h1>
+            <p class="overlay-copy">SPACE / ↑ — JUMP &nbsp; · &nbsp; ↓ — DUCK</p>
+            <button id="start-button" class="action-button" type="button">START GAME</button>
+          </div>
+
+          <form class="gameover-panel" id="gameover-panel" hidden>
+            <p class="overlay-kicker">WIPEOUT!</p>
+            <h1>GAME OVER</h1>
+            <p class="final-score" id="final-score">YOUR SCORE: 00000</p>
+            <label class="nickname-label" for="nickname">YOUR NICKNAME</label>
+            <input id="nickname" name="nickname" type="text" maxlength="16"
+              autocomplete="nickname" autocapitalize="off" spellcheck="false"
+              placeholder="ENTER NICKNAME" required>
+            <div class="form-actions">
+              <button id="submit-score" class="action-button" type="submit">SUBMIT SCORE</button>
+              <button id="restart-button" class="action-button" type="button">RESTART</button>
+            </div>
+            <p class="submit-status" id="submit-status" aria-live="polite">ENTER YOUR NICKNAME TO SUBMIT YOUR SCORE</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="touch-pad" aria-label="Touch controls">
+        <button id="touch-jump" class="pad-button" type="button" aria-label="Jump">↑</button>
+        <button id="touch-duck" class="pad-button" type="button" aria-label="Duck or fast fall">↓</button>
+      </div>
+
+      <div class="instructions">
+        <span><kbd>SPACE</kbd> / <kbd>↑</kbd> JUMP</span>
+        <span><kbd>↓</kbd> DUCK</span>
+        <span><kbd>R</kbd> RESTART</span>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
